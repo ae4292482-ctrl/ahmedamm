@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ahmed Elamir | Freelancer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+    <h2>Ahmed Elamir</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- Home -->
+<section class="section" id="home">
+    <div class="card">
+        <img src="logo/WhatsApp Image 2026-01-01 at 9.33.22 PM.jpeg" class="avatar">
+        <h1>Web Developer & Freelancer</h1>
+        <p>
+            I build modern, fast, and professional websites
+            with creative designs and smooth animations.
+        </p>
+        <a href="#contact" class="btn">Hire Me</a>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+    <div class="card">
+        <h2>About Me</h2>
+        <p>
+            Hello, I'm Ahmed, 18 years old from Giza.<br>
+            I love exploring new places and learning new technologies.
+            I study web programming, development, and PDF design.
+            I have many projects and can build professional websites
+            for anyone who needs one.
+        </p>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section" id="services">
+    <div class="card">
+        <h2>My Services</h2>
+        <div class="grid">
+            <div class="box">Website Design</div>
+            <div class="box">Web Development</div>
+            <div class="box">Portfolio Websites</div>
+            <div class="box">Landing Pages</div>
+            <div class="box">PDF Design</div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+    <div class="card">
+        <h2>Projects</h2>
+        <div class="grid">
+            <div class="box">Personal Portfolio</div>
+            <div class="box">Business Website</div>
+            <div class="box">Freelancer Landing Page</div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+    <div class="card">
+        <h2>Contact Me</h2>
+        <div class="socials">
+            <a href="https://www.instagram.com/_ahmed__amir_" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1Ddfw48bFP/" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.tiktok.com/@princeahmed.s" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="mailto:ae4292482@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/201034173767" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 Ahmed Elamir — All Rights Reserved
+</footer>
+
+<script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let particles=[];
+for(let i=0;i<90;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2,
+        dx:Math.random()*0.4,
+        dy:Math.random()*0.4
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="#f1c40f";
+        ctx.fill();
+        p.x+=p.dx;
+        p.y+=p.dy;
+        if(p.x>canvas.width||p.y>canvas.height){
+            p.x=0;p.y=0;
+        }
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
